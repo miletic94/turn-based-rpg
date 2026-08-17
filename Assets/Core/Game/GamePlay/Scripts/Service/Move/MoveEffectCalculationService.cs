@@ -23,6 +23,11 @@ public class MoveEffectCalculationService
         foreach (var modifier in move.HealthModifiers)
         {
             baseValue += ResolveHealthModifierValue(modifier, context);
+
+            if (modifier.IsSource)
+            {
+                context.StoreResult(modifier.Id, baseValue);
+            }
         }
         return baseValue;
     }
@@ -30,6 +35,7 @@ public class MoveEffectCalculationService
     {
         EffectContext context = new EffectContext();
         List<HealthModifierEffect> healthModifierEffects = new();
+        UnityEngine.Debug.Log($"healhtModifiers: {move}");
         foreach (var modifier in move.HealthModifiers)
         {
             var targetCombatant = modifier.Target == TargetType.User ?

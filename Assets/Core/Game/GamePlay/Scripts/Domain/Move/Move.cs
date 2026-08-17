@@ -27,4 +27,14 @@ public class Move
         HealthModifiers = healthModifiers;
         StatModifiers = statModifiers;
     }
+
+    public override string ToString()
+    {
+        return $@"{Name}
+        Id: {Id}
+        Name: {Name}
+        HealthModifiers: {HealthModifiers == null}
+        StatModifiers: {StatModifiers == null}
+        ";
+    }
 }
