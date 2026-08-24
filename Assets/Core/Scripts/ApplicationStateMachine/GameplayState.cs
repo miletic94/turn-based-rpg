@@ -15,7 +15,7 @@ public class GameplayState : IAsyncState
     {
         await SceneManager.LoadSceneAsync("GameplayScene");
 
-        var gameplaySceneContext = Object.FindFirstObjectByType<GameplaySceneContext>();
+        var gameplaySceneContext = Object.FindAnyObjectByType<GameplaySceneContext>();
 
         _gameplayStateMachine = new GameplayStateMachine(gameplaySceneContext);
 

@@ -16,21 +16,7 @@ public class MoveEffectCalculationService
         return new MoveEffect(healthModifierEffects, statModifierEffects);
     }
     #region HealthModifierEffects
-    public float CalculateHealtModifierAbsoluteBaseValue(Move move)
-    {
-        var context = new EffectContext();
-        var baseValue = 0f;
-        foreach (var modifier in move.HealthModifiers)
-        {
-            baseValue += ResolveHealthModifierValue(modifier, context);
 
-            if (modifier.IsSource)
-            {
-                context.StoreResult(modifier.Id, baseValue);
-            }
-        }
-        return baseValue;
-    }
     private List<HealthModifierEffect> CalculateHealthModifierEffects(Move move, Combatant actor, Combatant target)
     {
         EffectContext context = new EffectContext();
